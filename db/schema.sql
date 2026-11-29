@@ -439,6 +439,32 @@ create table if not exists public.realised_pnl (
   constraint realised_pnl_pkey PRIMARY KEY (id)
 );
 
+create table if not exists public.regression_results (
+  id bigint generated always as identity not null,
+  run_id uuid not null,
+  suite text not null,
+  check_name text not null,
+  status text not null,
+  detail text,
+  bug_ids text,
+  constraint regression_results_pkey PRIMARY KEY (id),
+  constraint regression_results_status_check CHECK ((status = ANY (ARRAY['pass'::text, 'fail'::text])))
+);
+
+create table if not exists public.regression_runs (
+  id uuid default gen_random_uuid() not null,
+  run_at timestamp with time zone default now() not null,
+  commit_sha text,
+  ref text,
+  trigger text,
+  total integer not null,
+  passed integer not null,
+  failed integer not null,
+  duration_s numeric,
+  run_url text,
+  constraint regression_runs_pkey PRIMARY KEY (id)
+);
+
 create table if not exists public.returns_summary (
   id bigint default nextval('returns_summary_id_seq'::regclass) not null,
   xirr_pct numeric,
@@ -689,6 +715,8 @@ alter table public.profit_booking_summary drop constraint if exists profit_booki
 alter table public.profit_booking_summary add constraint profit_booking_summary_user_fk FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public.realised_pnl drop constraint if exists realised_pnl_user_fk;
 alter table public.realised_pnl add constraint realised_pnl_user_fk FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+alter table public.regression_results drop constraint if exists regression_results_run_id_fkey;
+alter table public.regression_results add constraint regression_results_run_id_fkey FOREIGN KEY (run_id) REFERENCES regression_runs(id) ON DELETE CASCADE;
 alter table public.returns_summary drop constraint if exists returns_summary_user_fk;
 alter table public.returns_summary add constraint returns_summary_user_fk FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 alter table public.strategy_recommendations drop constraint if exists strategy_recommendations_user_fk;
@@ -753,6 +781,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS profit_booking_user_ticker_key ON public.profi
 CREATE INDEX IF NOT EXISTS profit_booking_summary_user_idx ON public.profit_booking_summary USING btree (user_id);
 CREATE INDEX IF NOT EXISTS realised_pnl_user_idx ON public.realised_pnl USING btree (user_id);
 CREATE UNIQUE INDEX IF NOT EXISTS realised_pnl_user_order_key ON public.realised_pnl USING btree (user_id, order_id);
+CREATE INDEX IF NOT EXISTS regression_results_failed_idx ON public.regression_results USING btree (status) WHERE (status = 'fail'::text);
+CREATE INDEX IF NOT EXISTS regression_results_run_idx ON public.regression_results USING btree (run_id);
 CREATE INDEX IF NOT EXISTS returns_summary_user_idx ON public.returns_summary USING btree (user_id);
 CREATE INDEX IF NOT EXISTS strategy_recommendations_user_idx ON public.strategy_recommendations USING btree (user_id);
 CREATE UNIQUE INDEX IF NOT EXISTS sync_jobs_one_open ON public.sync_jobs USING btree (connection_id, kind) WHERE (state = ANY (ARRAY['queued'::text, 'running'::text]));
@@ -803,6 +833,8 @@ alter table public.profiles enable row level security;
 alter table public.profit_booking enable row level security;
 alter table public.profit_booking_summary enable row level security;
 alter table public.realised_pnl enable row level security;
+alter table public.regression_results enable row level security;
+alter table public.regression_runs enable row level security;
 alter table public.returns_summary enable row level security;
 alter table public.strategy_recommendations enable row level security;
 alter table public.support_levels enable row level security;
