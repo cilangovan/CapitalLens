@@ -1,11 +1,11 @@
 {
- "generated": "2026-11-29T13:31:32.053Z",
+ "generated": "2026-12-06T13:40:00.697Z",
  "symbols": 92,
  "requested": 92,
  "failed": [],
  "years": 5,
  "cost": 0.004,
- "cut": "2024-11-26",
+ "cut": "2024-12-04",
  "variants_tried": 2,
  "chosen": "minervini_hold200",
  "config": {
@@ -13,24 +13,24 @@
   "exit": "hold200"
  },
  "all": {
-  "trades": 189,
-  "winRate": 41.8,
-  "expectancy": 16.44,
+  "trades": 188,
+  "winRate": 42,
+  "expectancy": 16.593,
   "avgWin": 53.78,
-  "avgLoss": -10.38,
-  "profitFactor": 3.72,
-  "avgR": 0.658,
+  "avgLoss": -10.36,
+  "profitFactor": 3.76,
+  "avgR": 0.664,
   "maxDrawdown10pct": 21.4
  },
  "in_sample": {
-  "trades": 104,
-  "winRate": 51,
-  "expectancy": 19.049,
+  "trades": 103,
+  "winRate": 51.5,
+  "expectancy": 19.354,
   "avgWin": 46.92,
-  "avgLoss": -9.91,
-  "profitFactor": 4.92,
-  "avgR": 0.762,
-  "maxDrawdown10pct": 9.5
+  "avgLoss": -9.86,
+  "profitFactor": 5.04,
+  "avgR": 0.774,
+  "maxDrawdown10pct": 8
  },
  "out_of_sample": {
   "trades": 85,
@@ -44,23 +44,23 @@
  },
  "baseline": {
   "trades": 4524,
-  "winRate": 50.1,
-  "expectancy": 0.187,
-  "avgWin": 5.54,
-  "avgLoss": -5.19,
-  "profitFactor": 1.07,
+  "winRate": 49.4,
+  "expectancy": 0.145,
+  "avgWin": 5.15,
+  "avgLoss": -4.75,
+  "profitFactor": 1.06,
   "avgR": null,
-  "maxDrawdown10pct": 78.4
+  "maxDrawdown10pct": 72.5
  },
  "by_setup": {
   "minervini": {
-   "trades": 189,
-   "winRate": 41.8,
-   "expectancy": 16.44,
+   "trades": 188,
+   "winRate": 42,
+   "expectancy": 16.593,
    "avgWin": 53.78,
-   "avgLoss": -10.38,
-   "profitFactor": 3.72,
-   "avgR": 0.658,
+   "avgLoss": -10.36,
+   "profitFactor": 3.76,
+   "avgR": 0.664,
    "maxDrawdown10pct": 21.4
   }
  },
@@ -68,32 +68,32 @@
   "minervini_hold50": {
    "baseline": {
     "trades": 292,
-    "winRate": 63.7,
-    "expectancy": 11.187,
-    "avgWin": 24.51,
-    "avgLoss": -12.19,
-    "profitFactor": 3.53,
+    "winRate": 62.7,
+    "expectancy": 10.763,
+    "avgWin": 24.81,
+    "avgLoss": -12.83,
+    "profitFactor": 3.25,
     "avgR": null,
-    "maxDrawdown10pct": 10.5
+    "maxDrawdown10pct": 12.5
    },
    "all": {
-    "trades": 345,
-    "winRate": 40.9,
-    "expectancy": 2.676,
+    "trades": 343,
+    "winRate": 41.1,
+    "expectancy": 2.71,
     "avgWin": 15.23,
-    "avgLoss": -6,
-    "profitFactor": 1.75,
-    "avgR": 0.178,
+    "avgLoss": -6.03,
+    "profitFactor": 1.76,
+    "avgR": 0.181,
     "maxDrawdown10pct": 18.9
    },
    "in_sample": {
-    "trades": 180,
-    "winRate": 46.7,
-    "expectancy": 3.765,
+    "trades": 178,
+    "winRate": 47.2,
+    "expectancy": 3.842,
     "avgWin": 14.45,
-    "avgLoss": -5.59,
-    "profitFactor": 2.26,
-    "avgR": 0.251,
+    "avgLoss": -5.64,
+    "profitFactor": 2.29,
+    "avgR": 0.256,
     "maxDrawdown10pct": 13.2
    },
    "out_of_sample": {
@@ -109,33 +109,23 @@
    "baseline_hold_days": 120,
    "by_setup": {
     "minervini": {
-     "trades": 345,
-     "winRate": 40.9,
-     "expectancy": 2.676,
+     "trades": 343,
+     "winRate": 41.1,
+     "expectancy": 2.71,
      "avgWin": 15.23,
-     "avgLoss": -6,
-     "profitFactor": 1.75,
-     "avgR": 0.178,
+     "avgLoss": -6.03,
+     "profitFactor": 1.76,
+     "avgR": 0.181,
      "maxDrawdown10pct": 18.9
     }
    },
    "exits": {
-    "signal": 326,
+    "signal": 324,
     "stop": 11,
     "time": 8
    },
-   "pct_5plus": 27.8,
+   "pct_5plus": 28,
    "by_year": {
-    "2022": {
-     "trades": 2,
-     "winRate": 0,
-     "expectancy": -3.078,
-     "avgWin": 0,
-     "avgLoss": -3.08,
-     "profitFactor": 0,
-     "avgR": -0.205,
-     "maxDrawdown10pct": 0.6
-    },
     "2023": {
      "trades": 92,
      "winRate": 41.3,
@@ -179,39 +169,39 @@
    },
    "validation": {
     "ok": false,
-    "why": "Out-of-sample expectancy (1.488%) does not beat a random 10-day entry (11.187%): no edge, so no entries are shown."
+    "why": "Out-of-sample expectancy (1.488%) does not beat a random 10-day entry (10.763%): no edge, so no entries are shown."
    }
   },
   "minervini_hold200": {
    "baseline": {
     "trades": 92,
-    "winRate": 65.2,
-    "expectancy": 25.54,
-    "avgWin": 47.91,
-    "avgLoss": -16.4,
-    "profitFactor": 5.48,
+    "winRate": 66.3,
+    "expectancy": 27.527,
+    "avgWin": 49.39,
+    "avgLoss": -15.49,
+    "profitFactor": 6.27,
     "avgR": null,
-    "maxDrawdown10pct": 11.6
+    "maxDrawdown10pct": 9
    },
    "all": {
-    "trades": 189,
-    "winRate": 41.8,
-    "expectancy": 16.44,
+    "trades": 188,
+    "winRate": 42,
+    "expectancy": 16.593,
     "avgWin": 53.78,
-    "avgLoss": -10.38,
-    "profitFactor": 3.72,
-    "avgR": 0.658,
+    "avgLoss": -10.36,
+    "profitFactor": 3.76,
+    "avgR": 0.664,
     "maxDrawdown10pct": 21.4
    },
    "in_sample": {
-    "trades": 104,
-    "winRate": 51,
-    "expectancy": 19.049,
+    "trades": 103,
+    "winRate": 51.5,
+    "expectancy": 19.354,
     "avgWin": 46.92,
-    "avgLoss": -9.91,
-    "profitFactor": 4.92,
-    "avgR": 0.762,
-    "maxDrawdown10pct": 9.5
+    "avgLoss": -9.86,
+    "profitFactor": 5.04,
+    "avgR": 0.774,
+    "maxDrawdown10pct": 8
    },
    "out_of_sample": {
     "trades": 85,
@@ -226,41 +216,31 @@
    "baseline_hold_days": 250,
    "by_setup": {
     "minervini": {
-     "trades": 189,
-     "winRate": 41.8,
-     "expectancy": 16.44,
+     "trades": 188,
+     "winRate": 42,
+     "expectancy": 16.593,
      "avgWin": 53.78,
-     "avgLoss": -10.38,
-     "profitFactor": 3.72,
-     "avgR": 0.658,
+     "avgLoss": -10.36,
+     "profitFactor": 3.76,
+     "avgR": 0.664,
      "maxDrawdown10pct": 21.4
     }
    },
    "exits": {
-    "signal": 149,
+    "signal": 148,
     "time": 35,
     "stop": 5
    },
-   "pct_5plus": 36.5,
+   "pct_5plus": 36.7,
    "by_year": {
-    "2022": {
-     "trades": 2,
-     "winRate": 0,
-     "expectancy": -8.462,
-     "avgWin": 0,
-     "avgLoss": -8.46,
-     "profitFactor": 0,
-     "avgR": -0.338,
-     "maxDrawdown10pct": 1.7
-    },
     "2023": {
-     "trades": 54,
-     "winRate": 55.6,
-     "expectancy": 23.18,
+     "trades": 55,
+     "winRate": 54.5,
+     "expectancy": 22.676,
      "avgWin": 49.69,
-     "avgLoss": -9.96,
-     "profitFactor": 6.23,
-     "avgR": 0.927,
+     "avgLoss": -9.75,
+     "profitFactor": 6.12,
+     "avgR": 0.907,
      "maxDrawdown10pct": 8
     },
     "2024": {
@@ -296,7 +276,7 @@
    },
    "validation": {
     "ok": false,
-    "why": "Out-of-sample expectancy (13.249%) does not beat a random 10-day entry (25.54%): no edge, so no entries are shown."
+    "why": "Out-of-sample expectancy (13.249%) does not beat a random 10-day entry (27.527%): no edge, so no entries are shown."
    }
   }
  },
